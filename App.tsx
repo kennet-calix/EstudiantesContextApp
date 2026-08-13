@@ -1,20 +1,51 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import {
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+} from "react-native";
+
+import ProviderEstudiante from "./Providers/ProviderEstudiante";
+import FormularioEstudiante from "./Consumidores/FormularioEstudiante";
+import ListaEstudiantes from "./Consumidores/ListaEstudiantes";
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <ProviderEstudiante>
+
+      <SafeAreaView style={styles.container}>
+
+        <ScrollView>
+
+          <Text style={styles.titulo}>
+            Registro de Estudiantes
+          </Text>
+
+          <FormularioEstudiante />
+
+          <ListaEstudiantes />
+
+        </ScrollView>
+
+      </SafeAreaView>
+
+    </ProviderEstudiante>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    padding: 20,
+    backgroundColor: "#ffffff",
+  },
+
+  titulo: {
+    fontSize: 28,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginTop: 30,
+    marginBottom: 20,
   },
 });
